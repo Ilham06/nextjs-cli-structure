@@ -1,0 +1,20 @@
+{
+  "name": "nextjs-structure-cli",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "nextjs-structure-cli": "./bin/index.js",
+    "nsc": "./bin/index.js"
+  },
+  "files": ["bin", "commands", "lib", "templates", "package.json", "README.md"],
+  "description": "Generate Next.js App Router file structures easily (pages, services, components, redux slices, etc)",
+  "keywords": ["nextjs", "cli", "generator", "structure", "frontend", "redux", "boilerplate"],
+  "author": "Ilham Muhamad Suparyono",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0",
+    "fs-extra": "^11.2.0",
+    "handlebars": "^4.7.8"
+  }
+}
