@@ -1,0 +1,20 @@
+import { createSlice } from "@reduxjs/toolkit";
+
+const initialState = {
+  data: [],
+  loading: false,
+  error: null,
+};
+
+const {{sliceName}} = createSlice({
+  name: "{{name}}",
+  initialState,
+  reducers: {
+    setData: (state, action) => {
+      state.data = action.payload;
+    },
+  },
+});
+
+export const { setData } = {{sliceName}}.actions;
+export default {{sliceName}}.reducer;

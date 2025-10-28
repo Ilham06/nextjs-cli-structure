@@ -5,7 +5,7 @@ const program = new Command();
 
 program
   .name("nsc")
-  .description("🧱 Next.js Structure CLI - Generate files for Next.js App Router projects")
+  .description("Next.js Structure CLI - Generate files for Next.js App Router projects")
   .version("1.0.0");
 
 // Create Service

@@ -1,0 +1,19 @@
+import { api } from "@/lib/apiClient";
+
+export const {{serviceName}} = {
+  async getAll() {
+    return api.get("/{{name}}");
+  },
+  async getById(id) {
+    return api.get(`/{{name}}/${id}`);
+  },
+  async create(data) {
+    return api.post("/{{name}}", data);
+  },
+  async update(id, data) {
+    return api.put(`/{{name}}/${id}`, data);
+  },
+  async delete(id) {
+    return api.delete(`/{{name}}/${id}`);
+  },
+};
