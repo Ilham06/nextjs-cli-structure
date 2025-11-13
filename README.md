@@ -7,28 +7,25 @@
 
 ---
 
-## 🚀 Overview
-
-**`nextjs-structure-cli`** (or simply `nsc`) helps you quickly scaffold common files for modern **Next.js (App Router)** projects.
-
-No more repetitive file creation — generate ready-to-use files with consistent naming, TypeScript or JavaScript support, and your preferred folder structure.
-
----
-
 ## ✨ Features
 
 - 📄 **Generate**: `page`, `component`, `service`, `redux slice`
 - ⚙️ **Custom paths** via `--dir` flag
 - ⚡ **TypeScript or JavaScript** output (`--lang` flag)
 - 🧩 **Config file** support (`nextjs-structure.config.json`)
-- 🪄 **Init command** to create default configuration
 - 💻 **Cross-platform** (Windows, macOS, Linux)
 
 ---
 
 ## 📦 Installation
 
-You can use `nsc` directly with `npx` (no installation required):
+Install using your package manager like npm, yarn, etc:
+
+```bash
+npm install nextjs-structure-cli
+```
+
+after that, you can see the available CLI:
 
 ```bash
 npx nextjs-structure-cli --help
@@ -36,10 +33,28 @@ npx nextjs-structure-cli --help
 npx nsc --help
 ```
 
-Or install it globally:
+---
+
+## 🪄 Initialize Configuration (Optional)
+
+If you want to customize your default paths or language, you can generate a config file:
 
 ```bash
-npm install -g nextjs-structure-cli
+npx nsc init
+```
+
+This will create a `nextjs-structure.config.json` file in your project root:
+
+```json
+{
+  "language": "tsx",
+  "paths": {
+    "components": "src/components",
+    "services": "src/services",
+    "pages": "src/app",
+    "slices": "src/redux/features"
+  }
+}
 ```
 
 ---
@@ -115,8 +130,10 @@ export default function Button({ children, ...props }) {
 Generate a Next.js App Router page file.
 
 ```bash
-npx nsc create:page --path=dashboard/settings
+npx nsc create:page --path='(dashboard)/users/[id]'
 ```
+
+> ⚠️ Note: Always wrap the path in quotes `'...'` when using special folders like `(group)` or `[dynamic]` — especially in Windows PowerShell.
 
 **Options:**
 | Flag | Description | Default |
@@ -127,15 +144,18 @@ npx nsc create:page --path=dashboard/settings
 
 **Example output:**
 ```
-src/app/dashboard/settings/page.tsx
+src/app/(dashboard)/users/[id]/page.tsx
 ```
 
 **Generated file:**
 ```tsx
-export default function Page() {
+"use client";
+
+export default function Page({ params }) {
   return (
     <div>
-      <h1>dashboard/settings page</h1>
+      <h1>(dashboard)/users/[id] page</h1>
+      {params?.id && <p>ID: {params.id}</p>}
     </div>
   );
 }
@@ -189,28 +209,6 @@ export default authSlice.reducer;
 
 ---
 
-### 5️⃣ Initialize Config
-Create a default configuration file.
-
-```bash
-npx nsc init
-```
-
-**Generates:**
-```json
-{
-  "language": "tsx",
-  "paths": {
-    "components": "src/components",
-    "services": "src/services",
-    "pages": "src/app",
-    "slices": "src/redux/features"
-  }
-}
-```
-
----
-
 ## ⚙️ Config File Support
 
 You can override CLI defaults by creating a `nextjs-structure.config.json` file in your project root:
@@ -237,7 +235,7 @@ The CLI automatically reads this configuration — no additional flags required.
 |----------|--------------|--------|
 | `npx nsc create:service --name=user` | Create `UserService.ts` | `src/services/UserService.ts` |
 | `npx nsc create:component --name=Card --dir=src/ui` | Create custom component | `src/ui/Card.tsx` |
-| `npx nsc create:page --path=dashboard/settings` | Create page route | `src/app/dashboard/settings/page.tsx` |
+| `npx nsc create:page --path='(dashboard)/users/[id]'` | Create dynamic page route | `src/app/(dashboard)/users/[id]/page.tsx` |
 | `npx nsc create:slice --name=auth --lang=js` | Create Redux slice (JavaScript) | `src/redux/features/auth/authSlice.js` |
 
 ---
@@ -247,7 +245,7 @@ The CLI automatically reads this configuration — no additional flags required.
 | Flag | Applies To | Description |
 |------|-------------|-------------|
 | `--name` | component, service, slice | File name or entity name |
-| `--path` | page | Route path (e.g. dashboard/settings) |
+| `--path` | page | Route path (e.g. `'dashboard/settings'` or `'(dashboard)/users/[id]'`) |
 | `--dir` | all | Custom output directory |
 | `--lang` | all | Choose file language (`tsx` / `jsx` / `ts` / `js`) |
 
@@ -258,17 +256,19 @@ The CLI automatically reads this configuration — no additional flags required.
 ```
 src/
  ┣ app/
- ┃ ┗ dashboard/
- ┃   ┗ settings/
- ┃     ┗ page.tsx
+ ┃ ┗ (dashboard)/
+ ┃   ┗ users/
+ ┃     ┗ [id]/
+ ┃       ┗ page.tsx
  ┣ components/
  ┃ ┣ Button.tsx
  ┃ ┗ Card.tsx
  ┣ services/
  ┃ ┗ UserService.ts
- ┗ features/
-   ┗ auth/
-     ┗ authSlice.ts
+ ┗ redux/
+   ┗ features/
+     ┗ auth/
+       ┗ authSlice.ts
 ```
 
 ---
@@ -284,7 +284,7 @@ src/
 
 ## 🧑‍💻 Author
 
-Created with ❤️ by Ilham Muhamad S
+Created with ❤️ by **Ilham Muhamad S**  
 > “Generate smarter. Structure faster.”
 
 ---

@@ -7,7 +7,7 @@ import { getConfig } from "../lib/config.js";
 
 export const createSlice = async ({ name, dir, lang }) => {
   const config = getConfig();
-  const defaultPath = config.paths?.slices || "src/features";
+  const defaultPath = config.paths?.slices || "src/redux/features";
   const language = lang || config.language || "ts";
 
   const sliceName = `${name}Slice`;

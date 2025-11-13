@@ -1,7 +1,10 @@
 {
   "name": "nextjs-structure-cli",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "type": "module",
+  "scripts": {
+    "release": "npm version patch && npm publish --access public"
+  },  
   "bin": {
     "nextjs-structure-cli": "./bin/index.js",
     "nsc": "./bin/index.js"
